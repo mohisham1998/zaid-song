@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>أول حفيد للعيلة — زيد</title>
+<meta name="theme-color" content="#1b2a4a">
+<style>
+  :root { --bg1:#1b2a4a; --bg2:#3a5a9a; --gold:#f5c542; --text:#fdfbf5; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { min-height: 100%; }
+  body {
+    font-family: "Segoe UI", Tahoma, "Noto Naskh Arabic", Arial, sans-serif;
+    background: linear-gradient(160deg, var(--bg1), var(--bg2));
+    background-attachment: fixed;
+    color: var(--text);
+    text-align: center;
+    padding: 32px 20px 60px;
+    line-height: 1.9;
+  }
+  header { margin-bottom: 24px; }
+  .baby { font-size: 64px; line-height: 1; }
+  h1 { font-size: 28px; margin-top: 12px; color: var(--gold); }
+  .sub { font-size: 16px; }
+  .player {
+    position: sticky; top: 10px; z-index: 5;
+    background: rgba(0,0,0,.25); backdrop-filter: blur(8px);
+    border-radius: 18px; padding: 12px; margin: 0 auto 28px; max-width: 480px;
+  }
+  audio { width: 100%; }
+  .lyrics { max-width: 520px; margin: 0 auto; }
+  .section { margin-bottom: 26px; }
+  .tag { display: inline-block; font-size: 13px; color: var(--gold); margin-bottom: 4px; letter-spacing: .5px; }
+  .section p { font-size: 18px; }
+  .chorus p { font-weight: 600; }
+  #tap {
+    position: fixed; inset: 0; z-index: 10;
+    display: none; flex-direction: column; align-items: center; justify-content: center; gap: 18px;
+    background: linear-gradient(160deg, var(--bg1), var(--bg2));
+    border: 0; color: var(--text); font: inherit; cursor: pointer; width: 100%;
+  }
+  #tap.show { display: flex; }
+  #tap .circle {
+    width: 132px; height: 132px; border-radius: 50%;
+    background: var(--gold); color: var(--bg1);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 56px; padding-left: 10px;
+    box-shadow: 0 0 0 0 rgba(245,197,66,.6);
+    animation: pulse 1.6s infinite;
+  }
+  #tap .label { font-size: 22px; font-weight: 700; }
+  @keyframes pulse {
+    0% { box-shadow: 0 0 0 0 rgba(245,197,66,.55); }
+    70% { box-shadow: 0 0 0 28px rgba(245,197,66,0); }
+    100% { box-shadow: 0 0 0 0 rgba(245,197,66,0); }
+  }
+  @media (prefers-reduced-motion: reduce) { #tap .circle { animation: none; } }
+</style>
+</head>
+<body>
+
+<button id="tap" type="button" aria-label="تشغيل الأغنية">
+  <span class="circle">▶</span>
+  <span class="label">اضغط لتشغيل أغنية زيد</span>
+</button>
+
+<header>
+  <div class="baby">👶🏻</div>
+  <h1>أول حفيد للعيلة</h1>
+  <div class="sub">إلى حبيب قلوبنا زيد 💛</div>
+</header>
+
+<div class="player">
+  <audio id="song" src="song.mp3" controls autoplay preload="auto" playsinline></audio>
+</div>
+
+<main class="lyrics">
+  <div class="section">
+    <span class="tag">المقطع الأول</span>
+    <p>أول حفيد شرف بيتنا<br>نورت دنيتنا يا زيد يا غالي<br>جدو هشام طاير من الفرحة<br>وأنا يسر بتغني في العالي<br>وجدك إيهاب عينيه بتلمع<br>وأنا هبه ضحكتها بتسمع<br>الكل حواليك متجمعين<br>أجمل هدية مالية البيت بالزينة<br>علقت النور والفرحة في عنينا<br>ضحكتك السكرة دي تملى المكان<br>أغلى حفيد نور كل الأركان</p>
+  </div>
+
+  <div class="section chorus">
+    <span class="tag">الكورس</span>
+    <p>زيد يا حبيب قلوبنا كلنا<br>سعادتنا بيك ملت صدورنا هنا<br>أول حفيد للعيلة كلها يا جميل<br>فرحتنا بيك ما لهاش ولا بديل<br>زيد يا نور عيوننا وضحكة سنيننا</p>
+  </div>
+
+  <div class="section">
+    <span class="tag">المقطع الثاني</span>
+    <p>شالك جدو هشام بين إيديه<br>شايف ضحكتك دي تسوى إيه<br>وأنا يسر تهدهد فيك<br>وتقول يا زيد عيوني ليك<br>الكل فرحان ويسقف معاك<br>والبيت بيغني ومبسوط بلقاك<br>لعبة صغيرة وماسكة إيديك<br>والدنيا كلها بتحلى بيك</p>
+  </div>
+
+  <div class="section chorus">
+    <span class="tag">الكورس</span>
+    <p>زيد يا حبيب قلوبنا كلنا<br>سعادتنا بيك ملت صدورنا هنا<br>أول حفيد للعيلة كلها يا جميل<br>فرحتنا بيك ما لهاش ولا بديل<br>زيد يا نور عيوننا وضحكة سنيننا</p>
+  </div>
+
+  <div class="section">
+    <span class="tag">المقطع الثالث</span>
+    <p>وجدك إيهاب بيبص في عينيك<br>وأنا هبه بتسند إيديك<br>أول حفيد جمعنا من جديد<br>خلّى يومك ده أجمل عيد<br>خطوة خطوة وضحكة بريئة<br>تملى حياتنا في كل دقيقة<br>أحلى فرحة نورت بيتنا الكبير<br>وجودك بيننا خير وفرح كتير</p>
+  </div>
+
+  <div class="section chorus">
+    <span class="tag">الكورس</span>
+    <p>زيد يا حبيب قلوبنا كلنا<br>سعادتنا بيك ملت صدورنا هنا<br>أول حفيد للعيلة كلها يا جميل<br>فرحتنا بيك ما لهاش ولا بديل<br>زيد يا نور عيوننا وضحكة سنيننا</p>
+  </div>
+
+  <div class="section">
+    <span class="tag">الختام</span>
+    <p>ألف مرحب بيك يا أول حفيد<br>سعادتنا بوجودك فرحة وعيد<br>بنحبك يا غالي قد الدنيا دي<br>يا زيد يا سكر ومنور حياتي</p>
+  </div>
+</main>
+
+<script>
+  const audio = document.getElementById('song');
+  const tap = document.getElementById('tap');
+
+  function start() {
+    tap.classList.remove('show');
+    audio.play().catch(() => tap.classList.add('show'));
+  }
+
+  // Try to autoplay; if the browser blocks it, show one big play button.
+  const attempt = audio.play();
+  if (attempt && attempt.catch) {
+    attempt.catch(() => tap.classList.add('show'));
+  }
+  // Safety net: if it still hasn't started shortly after load, show the button.
+  setTimeout(() => { if (audio.paused) tap.classList.add('show'); }, 1500);
+
+  tap.addEventListener('click', start);
+  audio.addEventListener('play', () => tap.classList.remove('show'));
+</script>
+</body>
+</html>
