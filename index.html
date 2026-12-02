@@ -3,133 +3,342 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>أول حفيد للعيلة — زيد</title>
-<meta name="theme-color" content="#1b2a4a">
+<title>زيد — أول حفيد للعيلة</title>
+<meta name="theme-color" content="#FAF6EF">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Amiri:wght@400;700&family=Cormorant+Garamond:wght@400;500&display=swap" rel="stylesheet">
 <style>
-  :root { --bg1:#1b2a4a; --bg2:#3a5a9a; --gold:#f5c542; --text:#fdfbf5; }
+  :root {
+    --paper: #FAF6EF;
+    --champagne: #EADFCB;
+    --sand: #D6C2A3;
+    --mocha: #7A5C49;
+    --mocha-deep: #3F2D24;
+    --gold-1: #A8803F;
+    --gold-2: #E3C88C;
+    --gold-3: #9C7536;
+    --gold: linear-gradient(115deg, var(--gold-1) 0%, #C9A562 28%, var(--gold-2) 46%, #B98E4A 64%, var(--gold-3) 100%);
+  }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  html, body { min-height: 100%; }
+  html { background: var(--paper); }
   body {
-    font-family: "Segoe UI", Tahoma, "Noto Naskh Arabic", Arial, sans-serif;
-    background: linear-gradient(160deg, var(--bg1), var(--bg2));
-    background-attachment: fixed;
-    color: var(--text);
-    text-align: center;
-    padding: 32px 20px 60px;
-    line-height: 1.9;
+    background:
+      radial-gradient(120% 70% at 50% 0%, #FFFDF9 0%, var(--paper) 55%, #F3EBDD 100%);
+    color: var(--mocha-deep);
+    font-family: "Amiri", "Times New Roman", serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+    -webkit-tap-highlight-color: transparent;
   }
-  header { margin-bottom: 24px; }
-  .baby { font-size: 64px; line-height: 1; }
-  h1 { font-size: 28px; margin-top: 12px; color: var(--gold); }
-  .sub { font-size: 16px; }
+
+  /* ---------- Cover ---------- */
+  .cover {
+    position: relative;
+    min-height: 100svh;
+    display: grid;
+    place-items: center;
+    padding: 8vh 6vw 10vh;
+    isolation: isolate;
+  }
+  .ink {
+    position: absolute; inset: 0;
+    width: 100%; height: 100%;
+    z-index: -1;
+    pointer-events: none;
+  }
+  .ink path { fill: none; stroke-linecap: round; }
+  .ink .s1 { stroke: var(--sand); stroke-width: 26; opacity: .45; }
+  .ink .s2 { stroke: var(--champagne); stroke-width: 60; opacity: .7; }
+  .ink .s3 { stroke: var(--mocha); stroke-width: 2.2; opacity: .35; }
+  .ink .s4 { stroke: var(--gold-1); stroke-width: 1.4; opacity: .5; }
+  .ink .draw {
+    stroke-dasharray: var(--len);
+    stroke-dashoffset: var(--len);
+    animation: draw 3.2s cubic-bezier(.6,.05,.2,1) forwards;
+  }
+  .ink .d2 { animation-delay: .35s; }
+  .ink .d3 { animation-delay: .7s; }
+  .ink .d4 { animation-delay: 1s; }
+  @keyframes draw { to { stroke-dashoffset: 0; } }
+
+  .title { text-align: center; }
+  .name-ar {
+    font-family: "Aref Ruqaa", serif;
+    font-weight: 700;
+    font-size: clamp(130px, 40vw, 300px);
+    line-height: 1.35;
+    padding: 0 .3em .1em;
+    background: var(--gold);
+    -webkit-background-clip: text; background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 6px 18px rgba(122, 92, 73, .18));
+    opacity: 0;
+    animation: rise 1.8s .9s ease-out forwards;
+  }
+  .ornament {
+    display: block; margin: 26px auto 22px; width: 150px; height: 18px;
+    opacity: 0; animation: rise 1.4s 1.6s ease-out forwards;
+  }
+  .song-title {
+    font-family: "Aref Ruqaa", serif;
+    font-size: clamp(22px, 6vw, 30px);
+    color: var(--mocha-deep);
+    opacity: 0; animation: rise 1.4s 2.1s ease-out forwards;
+  }
+  .dedication {
+    margin-top: 6px;
+    font-size: clamp(16px, 4.2vw, 19px);
+    color: var(--mocha);
+    opacity: 0; animation: rise 1.4s 2.3s ease-out forwards;
+  }
+  @keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+  /* ---------- Player ---------- */
   .player {
-    position: sticky; top: 10px; z-index: 5;
-    background: rgba(0,0,0,.25); backdrop-filter: blur(8px);
-    border-radius: 18px; padding: 12px; margin: 0 auto 28px; max-width: 480px;
+    margin: 34px auto 0;
+    display: flex; flex-direction: column; align-items: center; gap: 14px;
+    opacity: 0; animation: rise 1.4s 2.5s ease-out forwards;
   }
-  audio { width: 100%; }
-  .lyrics { max-width: 520px; margin: 0 auto; }
-  .section { margin-bottom: 26px; }
-  .tag { display: inline-block; font-size: 13px; color: var(--gold); margin-bottom: 4px; letter-spacing: .5px; }
-  .section p { font-size: 18px; }
-  .chorus p { font-weight: 600; }
-  #tap {
-    position: fixed; inset: 0; z-index: 10;
-    display: none; flex-direction: column; align-items: center; justify-content: center; gap: 18px;
-    background: linear-gradient(160deg, var(--bg1), var(--bg2));
-    border: 0; color: var(--text); font: inherit; cursor: pointer; width: 100%;
+  .play {
+    width: 74px; height: 74px; border-radius: 50%;
+    border: 1px solid var(--gold-1);
+    background: rgba(255, 253, 249, .7);
+    display: grid; place-items: center;
+    cursor: pointer;
+    transition: transform .25s ease, background-color .25s ease;
   }
-  #tap.show { display: flex; }
-  #tap .circle {
-    width: 132px; height: 132px; border-radius: 50%;
-    background: var(--gold); color: var(--bg1);
-    display: flex; align-items: center; justify-content: center;
-    font-size: 56px; padding-left: 10px;
-    box-shadow: 0 0 0 0 rgba(245,197,66,.6);
-    animation: pulse 1.6s infinite;
+  .play:hover { background: #fff; }
+  .play:active { transform: scale(.96); }
+  .play:focus-visible { outline: 2px solid var(--mocha); outline-offset: 4px; }
+  .play svg { width: 24px; height: 24px; fill: var(--gold-3); }
+  .play .i-pause { display: none; }
+  body.playing .play .i-play { display: none; }
+  body.playing .play .i-pause { display: block; }
+  body.waiting .play { animation: breathe 2.4s ease-in-out infinite; }
+  @keyframes breathe {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(168, 128, 63, .28); }
+    50% { box-shadow: 0 0 0 14px rgba(168, 128, 63, 0); }
   }
-  #tap .label { font-size: 22px; font-weight: 700; }
-  @keyframes pulse {
-    0% { box-shadow: 0 0 0 0 rgba(245,197,66,.55); }
-    70% { box-shadow: 0 0 0 28px rgba(245,197,66,0); }
-    100% { box-shadow: 0 0 0 0 rgba(245,197,66,0); }
+
+  .wave {
+    direction: ltr;
+    display: flex; align-items: center; gap: 4px;
+    height: 34px; width: min(260px, 70vw);
+    cursor: pointer; touch-action: none;
   }
-  @media (prefers-reduced-motion: reduce) { #tap .circle { animation: none; } }
+  .wave i {
+    flex: 1; height: var(--h); border-radius: 2px;
+    background: var(--sand);
+    transform-origin: center;
+    transition: background-color .3s ease;
+  }
+  .wave i.done { background: var(--gold-1); }
+  body.playing .wave i { animation: pulse 1.3s ease-in-out infinite; animation-delay: var(--d); }
+  @keyframes pulse { 0%, 100% { transform: scaleY(1); } 50% { transform: scaleY(.55); } }
+  .time {
+    font-family: "Cormorant Garamond", serif;
+    font-size: 15px; letter-spacing: .08em;
+    color: var(--mocha);
+    direction: ltr;
+    min-height: 1.2em;
+  }
+  .hint { font-size: 16px; color: var(--mocha); }
+  body.playing .hint, body.started .hint { visibility: hidden; }
+
+  .scroll-cue {
+    position: absolute; bottom: 22px; left: 50%; transform: translateX(-50%);
+    width: 1px; height: 46px;
+    background: linear-gradient(var(--gold-1), transparent);
+    opacity: 0; animation: rise 1.4s 3s ease-out forwards;
+  }
+
+  /* ---------- Lyrics ---------- */
+  .lyrics {
+    max-width: 34rem;
+    margin: 0 auto;
+    padding: 12vh 7vw 14vh;
+    text-align: center;
+  }
+  .verse { font-size: clamp(19px, 4.8vw, 22px); line-height: 2.15; color: var(--mocha-deep); }
+  .verse + .verse { margin-top: 64px; }
+  .chorus {
+    font-family: "Aref Ruqaa", serif;
+    font-size: clamp(19px, 5vw, 25px);
+    line-height: 2;
+    color: #86622B;
+  }
+  .sep { display: block; margin: 56px auto; width: 90px; height: 14px; }
+
+  footer {
+    text-align: center;
+    padding: 0 6vw 12vh;
+  }
+  footer .sign {
+    font-family: "Aref Ruqaa", serif;
+    font-size: clamp(26px, 7vw, 34px);
+    background: linear-gradient(115deg, #7E5E2C, #A8803F 50%, #7A5A28);
+    -webkit-background-clip: text; background-clip: text;
+    color: transparent;
+  }
+  footer .year {
+    margin-top: 6px;
+    font-family: "Cormorant Garamond", serif;
+    letter-spacing: .3em;
+    color: var(--mocha);
+    font-size: 15px;
+    direction: ltr;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: .01ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; }
+    .ink .draw { stroke-dashoffset: 0; }
+  }
 </style>
 </head>
-<body>
+<body class="waiting">
 
-<button id="tap" type="button" aria-label="تشغيل الأغنية">
-  <span class="circle">▶</span>
-  <span class="label">اضغط لتشغيل أغنية زيد</span>
-</button>
+<section class="cover">
+  <!-- Abstract ink strokes -->
+  <svg class="ink" viewBox="0 0 400 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <path class="s2 draw" style="--len:900" d="M-40 560 C 60 470, 150 640, 250 540 S 420 380, 470 470"/>
+    <path class="s1 draw d2" style="--len:900" d="M-30 250 C 70 180, 120 330, 230 270 S 360 120, 450 190"/>
+    <path class="s3 draw d3" style="--len:1100" d="M-20 610 C 80 520, 170 700, 280 590 S 400 450, 440 520 C 460 560, 420 600, 380 580"/>
+    <path class="s4 draw d4" style="--len:900" d="M420 300 C 330 250, 300 380, 200 340 S 60 230, -20 300"/>
+    <path class="s3 draw d4" style="--len:700" d="M30 140 C 90 110, 140 150, 180 120 S 260 60, 300 90"/>
+  </svg>
 
-<header>
-  <div class="baby">👶🏻</div>
-  <h1>أول حفيد للعيلة</h1>
-  <div class="sub">إلى حبيب قلوبنا زيد 💛</div>
-</header>
+  <div class="title">
+    <h1 class="name-ar">زيد</h1>
 
-<div class="player">
-  <audio id="song" src="song.mp3" controls autoplay preload="auto" playsinline></audio>
-</div>
+    <svg class="ornament" viewBox="0 0 150 18" aria-hidden="true">
+      <g fill="none" stroke="#A8803F" stroke-width="1">
+        <path d="M0 9 H58"/><path d="M92 9 H150"/>
+        <path d="M75 1 L83 9 L75 17 L67 9 Z"/>
+        <path d="M75 5 L79 9 L75 13 L71 9 Z" fill="#C9A562" stroke="none"/>
+        <path d="M58 9 C 62 4, 64 4, 67 9"/><path d="M58 9 C 62 14, 64 14, 67 9"/>
+        <path d="M92 9 C 88 4, 86 4, 83 9"/><path d="M92 9 C 88 14, 86 14, 83 9"/>
+      </g>
+    </svg>
 
-<main class="lyrics">
-  <div class="section">
-    <span class="tag">المقطع الأول</span>
-    <p>أول حفيد شرف بيتنا<br>نورت دنيتنا يا زيد يا غالي<br>جدو هشام طاير من الفرحة<br>وأنا يسر بتغني في العالي<br>وجدك إيهاب عينيه بتلمع<br>وأنا هبه ضحكتها بتسمع<br>الكل حواليك متجمعين<br>أجمل هدية مالية البيت بالزينة<br>علقت النور والفرحة في عنينا<br>ضحكتك السكرة دي تملى المكان<br>أغلى حفيد نور كل الأركان</p>
+    <p class="song-title">أول حفيد للعيلة</p>
+    <p class="dedication">إهداء من جدو هشام، بكل الحب</p>
+
+    <div class="player">
+      <button class="play" id="play" type="button" aria-label="تشغيل الأغنية">
+        <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13a.6.6 0 0 0 .9.5l10.2-6.5a.6.6 0 0 0 0-1L8.9 5a.6.6 0 0 0-.9.5z"/></svg>
+        <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="5" width="3.2" height="14" rx="1"/><rect x="13.8" y="5" width="3.2" height="14" rx="1"/></svg>
+      </button>
+      <div class="wave" id="wave" role="slider" aria-label="موضع التشغيل" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0"></div>
+      <div class="time" id="time"></div>
+      <p class="hint">المس الشاشة للاستماع</p>
+    </div>
   </div>
 
-  <div class="section chorus">
-    <span class="tag">الكورس</span>
-    <p>زيد يا حبيب قلوبنا كلنا<br>سعادتنا بيك ملت صدورنا هنا<br>أول حفيد للعيلة كلها يا جميل<br>فرحتنا بيك ما لهاش ولا بديل<br>زيد يا نور عيوننا وضحكة سنيننا</p>
-  </div>
+  <span class="scroll-cue" aria-hidden="true"></span>
+  <audio id="song" src="song.mp3" autoplay preload="auto" playsinline></audio>
+</section>
 
-  <div class="section">
-    <span class="tag">المقطع الثاني</span>
-    <p>شالك جدو هشام بين إيديه<br>شايف ضحكتك دي تسوى إيه<br>وأنا يسر تهدهد فيك<br>وتقول يا زيد عيوني ليك<br>الكل فرحان ويسقف معاك<br>والبيت بيغني ومبسوط بلقاك<br>لعبة صغيرة وماسكة إيديك<br>والدنيا كلها بتحلى بيك</p>
-  </div>
+<main class="lyrics" id="lyrics">
+  <p class="verse">أول حفيد شرف بيتنا<br>نورت دنيتنا يا زيد يا غالي<br>جدو هشام طاير من الفرحة<br>وأنا يسر بتغني في العالي<br>وجدك إيهاب عينيه بتلمع<br>وأنا هبه ضحكتها بتسمع<br>الكل حواليك متجمعين<br>أجمل هدية مالية البيت بالزينة<br>علقت النور والفرحة في عنينا<br>ضحكتك السكرة دي تملى المكان<br>أغلى حفيد نور كل الأركان</p>
 
-  <div class="section chorus">
-    <span class="tag">الكورس</span>
-    <p>زيد يا حبيب قلوبنا كلنا<br>سعادتنا بيك ملت صدورنا هنا<br>أول حفيد للعيلة كلها يا جميل<br>فرحتنا بيك ما لهاش ولا بديل<br>زيد يا نور عيوننا وضحكة سنيننا</p>
-  </div>
+  <svg class="sep" viewBox="0 0 90 14" aria-hidden="true"><g fill="none" stroke="#A8803F" stroke-width="1"><path d="M0 7 H36"/><path d="M54 7 H90"/><path d="M45 1 L51 7 L45 13 L39 7 Z"/></g></svg>
 
-  <div class="section">
-    <span class="tag">المقطع الثالث</span>
-    <p>وجدك إيهاب بيبص في عينيك<br>وأنا هبه بتسند إيديك<br>أول حفيد جمعنا من جديد<br>خلّى يومك ده أجمل عيد<br>خطوة خطوة وضحكة بريئة<br>تملى حياتنا في كل دقيقة<br>أحلى فرحة نورت بيتنا الكبير<br>وجودك بيننا خير وفرح كتير</p>
-  </div>
+  <p class="verse chorus">زيد يا حبيب قلوبنا كلنا<br>سعادتنا بيك ملت صدورنا هنا<br>أول حفيد للعيلة كلها يا جميل<br>فرحتنا بيك ما لهاش ولا بديل<br>زيد يا نور عيوننا وضحكة سنيننا</p>
 
-  <div class="section chorus">
-    <span class="tag">الكورس</span>
-    <p>زيد يا حبيب قلوبنا كلنا<br>سعادتنا بيك ملت صدورنا هنا<br>أول حفيد للعيلة كلها يا جميل<br>فرحتنا بيك ما لهاش ولا بديل<br>زيد يا نور عيوننا وضحكة سنيننا</p>
-  </div>
+  <svg class="sep" viewBox="0 0 90 14" aria-hidden="true"><g fill="none" stroke="#A8803F" stroke-width="1"><path d="M0 7 H36"/><path d="M54 7 H90"/><path d="M45 1 L51 7 L45 13 L39 7 Z"/></g></svg>
 
-  <div class="section">
-    <span class="tag">الختام</span>
-    <p>ألف مرحب بيك يا أول حفيد<br>سعادتنا بوجودك فرحة وعيد<br>بنحبك يا غالي قد الدنيا دي<br>يا زيد يا سكر ومنور حياتي</p>
-  </div>
+  <p class="verse">شالك جدو هشام بين إيديه<br>شايف ضحكتك دي تسوى إيه<br>وأنا يسر تهدهد فيك<br>وتقول يا زيد عيوني ليك<br>الكل فرحان ويسقف معاك<br>والبيت بيغني ومبسوط بلقاك<br>لعبة صغيرة وماسكة إيديك<br>والدنيا كلها بتحلى بيك</p>
+
+  <svg class="sep" viewBox="0 0 90 14" aria-hidden="true"><g fill="none" stroke="#A8803F" stroke-width="1"><path d="M0 7 H36"/><path d="M54 7 H90"/><path d="M45 1 L51 7 L45 13 L39 7 Z"/></g></svg>
+
+  <p class="verse chorus">زيد يا حبيب قلوبنا كلنا<br>سعادتنا بيك ملت صدورنا هنا<br>أول حفيد للعيلة كلها يا جميل<br>فرحتنا بيك ما لهاش ولا بديل<br>زيد يا نور عيوننا وضحكة سنيننا</p>
+
+  <svg class="sep" viewBox="0 0 90 14" aria-hidden="true"><g fill="none" stroke="#A8803F" stroke-width="1"><path d="M0 7 H36"/><path d="M54 7 H90"/><path d="M45 1 L51 7 L45 13 L39 7 Z"/></g></svg>
+
+  <p class="verse">وجدك إيهاب بيبص في عينيك<br>وأنا هبه بتسند إيديك<br>أول حفيد جمعنا من جديد<br>خلّى يومك ده أجمل عيد<br>خطوة خطوة وضحكة بريئة<br>تملى حياتنا في كل دقيقة<br>أحلى فرحة نورت بيتنا الكبير<br>وجودك بيننا خير وفرح كتير</p>
+
+  <svg class="sep" viewBox="0 0 90 14" aria-hidden="true"><g fill="none" stroke="#A8803F" stroke-width="1"><path d="M0 7 H36"/><path d="M54 7 H90"/><path d="M45 1 L51 7 L45 13 L39 7 Z"/></g></svg>
+
+  <p class="verse chorus">زيد يا حبيب قلوبنا كلنا<br>سعادتنا بيك ملت صدورنا هنا<br>أول حفيد للعيلة كلها يا جميل<br>فرحتنا بيك ما لهاش ولا بديل<br>زيد يا نور عيوننا وضحكة سنيننا</p>
+
+  <svg class="sep" viewBox="0 0 90 14" aria-hidden="true"><g fill="none" stroke="#A8803F" stroke-width="1"><path d="M0 7 H36"/><path d="M54 7 H90"/><path d="M45 1 L51 7 L45 13 L39 7 Z"/></g></svg>
+
+  <p class="verse">ألف مرحب بيك يا أول حفيد<br>سعادتنا بوجودك فرحة وعيد<br>بنحبك يا غالي قد الدنيا دي<br>يا زيد يا سكر ومنور حياتي</p>
 </main>
+
+<footer>
+  <p class="sign">من جدو هشام</p>
+  <p class="year">2026</p>
+</footer>
 
 <script>
   const audio = document.getElementById('song');
-  const tap = document.getElementById('tap');
+  const playBtn = document.getElementById('play');
+  const wave = document.getElementById('wave');
+  const time = document.getElementById('time');
+  const body = document.body;
 
-  function start() {
-    tap.classList.remove('show');
-    audio.play().catch(() => tap.classList.add('show'));
+  // Build the waveform bars (a fixed, gentle shape).
+  const BARS = 42;
+  const bars = [];
+  for (let i = 0; i < BARS; i++) {
+    const t = i / (BARS - 1);
+    const h = 18 + 70 * Math.abs(Math.sin(t * Math.PI * 3.1)) * (0.45 + 0.55 * Math.sin(t * Math.PI));
+    const bar = document.createElement('i');
+    bar.style.setProperty('--h', Math.max(14, h).toFixed(0) + '%');
+    bar.style.setProperty('--d', (-(i % 7) * 0.17).toFixed(2) + 's');
+    wave.appendChild(bar);
+    bars.push(bar);
   }
 
-  // Try to autoplay; if the browser blocks it, show one big play button.
-  const attempt = audio.play();
-  if (attempt && attempt.catch) {
-    attempt.catch(() => tap.classList.add('show'));
-  }
-  // Safety net: if it still hasn't started shortly after load, show the button.
-  setTimeout(() => { if (audio.paused) tap.classList.add('show'); }, 1500);
+  const fmt = s => isFinite(s) ? Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0') : '';
 
-  tap.addEventListener('click', start);
-  audio.addEventListener('play', () => tap.classList.remove('show'));
+  function play() { audio.play().catch(() => body.classList.add('waiting')); }
+
+  // Try to autoplay. If the browser blocks it, the first touch anywhere starts the song.
+  play();
+  const firstTouch = e => {
+    if (e.target.closest && e.target.closest('#play, #wave')) return;
+    if (audio.paused) play();
+  };
+  ['pointerdown', 'touchend', 'keydown'].forEach(ev => document.addEventListener(ev, firstTouch, { once: true, passive: true }));
+
+  playBtn.addEventListener('click', () => audio.paused ? play() : audio.pause());
+
+  audio.addEventListener('play', () => {
+    body.classList.add('playing', 'started');
+    body.classList.remove('waiting');
+    playBtn.setAttribute('aria-label', 'إيقاف مؤقت');
+  });
+  audio.addEventListener('pause', () => {
+    body.classList.remove('playing');
+    playBtn.setAttribute('aria-label', 'تشغيل الأغنية');
+  });
+  audio.addEventListener('ended', () => { audio.currentTime = 0; });
+
+  audio.addEventListener('timeupdate', () => {
+    const p = audio.duration ? audio.currentTime / audio.duration : 0;
+    const n = Math.round(p * BARS);
+    bars.forEach((b, i) => b.classList.toggle('done', i < n));
+    wave.setAttribute('aria-valuenow', Math.round(p * 100));
+    time.textContent = fmt(audio.currentTime) + ' / ' + fmt(audio.duration);
+  });
+  audio.addEventListener('loadedmetadata', () => { time.textContent = '0:00 / ' + fmt(audio.duration); });
+
+  // Seek by tapping or dragging on the waveform.
+  function seek(e) {
+    const r = wave.getBoundingClientRect();
+    const p = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width));
+    if (audio.duration) audio.currentTime = p * audio.duration;
+  }
+  wave.addEventListener('pointerdown', e => { seek(e); wave.setPointerCapture(e.pointerId); if (audio.paused) play(); });
+  wave.addEventListener('pointermove', e => { if (wave.hasPointerCapture(e.pointerId)) seek(e); });
+  wave.addEventListener('keydown', e => {
+    if (!audio.duration) return;
+    if (e.key === 'ArrowRight') audio.currentTime = Math.min(audio.duration, audio.currentTime + 5);
+    if (e.key === 'ArrowLeft') audio.currentTime = Math.max(0, audio.currentTime - 5);
+  });
 </script>
 </body>
 </html>
